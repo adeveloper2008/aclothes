@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ADeveloper — независимый стритвир-лейбл</title>
+<meta name="description" content="ADeveloper: худи, футболки, куртки и аксессуары. Чёрное, тихое, с шумом.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADeveloper">
+<meta property="og:title" content="ADeveloper — независимый стритвир-лейбл">
+<meta property="og:description" content="ADeveloper: худи, футболки, куртки и аксессуары. Чёрное, тихое, с шумом.">
+<meta property="og:image" content="hoodie-front.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='18' font-weight='900' fill='%23fff' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@300;400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body data-page="home">
+<div id="app-header"></div>
+
+<main>
+<section class="hero grain" aria-label="ADeveloper">
+  <div class="hero-word" aria-hidden="true" data-parallax="0.06">ADEVELOPER</div>
+  <div class="hero-art" aria-hidden="true">
+    <img class="h2" src="tee-back.png" alt="">
+    <img class="h3" src="jacket-front.png" alt="">
+    <img class="h1" data-parallax="0.09" src="hoodie-front.png" alt="">
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-text" data-reveal>
+      <span class="eyebrow">Коллекция · Зима 2026</span>
+      <p>Независимый лейбл. Чёрное на чёрном, растворяющиеся лица и шум аналоговой печати. Небольшие тиражи, без компромиссов.</p>
+      <a class="btn btn-light" href="#collection">Смотреть коллекцию</a>
+    </div>
+    <div class="hero-meta" data-reveal style="--d:.15s">Худи / Футболки / Куртки<br>Аксессуары<br>© ADeveloper</div>
+  </div>
+</section>
+
+<section class="sec" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="mask" data-reveal><span>COLLECTION</span></span></h2>
+      <a class="link-arrow" href="catalog.html">Весь каталог →</a>
+    </div>
+    <div class="cats" id="home-cats" role="group" aria-label="Категории" data-reveal>
+      <button data-cat="all" aria-pressed="true">Все</button>
+      <button data-cat="popular" aria-pressed="false">Популярное</button>
+      <button data-cat="tshirts" aria-pressed="false">Футболки</button>
+      <button data-cat="longsleeves" aria-pressed="false">Лонгсливы</button>
+      <button data-cat="hoodies" aria-pressed="false">Худи</button>
+      <button data-cat="jackets" aria-pressed="false">Куртки</button>
+      <button data-cat="pants" aria-pressed="false">Штаны</button>
+      <button data-cat="accessories" aria-pressed="false">Аксессуары</button>
+      <button data-cat="new" aria-pressed="false">Новое</button>
+    </div>
+    <div class="grid" id="home-grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Подборки</span>
+    <div class="collections">
+      <a class="coll" href="catalog.html?col=new" data-reveal><div><small>01</small><h3>New Arrivals</h3></div><img src="jacket-front.png" alt=""></a>
+      <a class="coll" href="catalog.html?col=best" data-reveal style="--d:.08s"><div><small>02</small><h3>Best Sellers</h3></div><img src="hoodie-front.png" alt=""></a>
+      <a class="coll" href="catalog.html?col=essential" data-reveal style="--d:.16s"><div><small>03</small><h3>Essential Pieces</h3></div><img src="tee-front.png" alt=""></a>
+      <a class="coll" href="catalog.html?col=limited" data-reveal style="--d:.24s"><div><small>04</small><h3>Limited Collection</h3></div><img src="cup-front.png" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<section class="manifest grain" aria-label="Манифест">
+  <svg class="glyph" viewBox="0 0 100 100" aria-hidden="true" data-parallax="-0.05"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="20"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/><ellipse cx="50" cy="50" rx="30" ry="12"/><ellipse cx="50" cy="50" rx="12" ry="30"/></svg>
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Манифест</span>
+    <p class="big" data-reveal>Мы не делаем шум ради шума. <em>Мы оставляем лицо, которое почти исчезло, и слово, которое почти не прочитать.</em> Одежда для тех, кто и так знает, что хочет сказать.</p>
+    <div class="cols">
+      <div data-reveal><b>Малые тиражи</b>Каждая вещь выходит ограниченной партией, без перепроизводства.</div>
+      <div data-reveal style="--d:.1s"><b>Аналоговая печать</b>Принты с зерном и разводами сита: каждый оттиск слегка уникален.</div>
+      <div data-reveal style="--d:.2s"><b>Чёрное без лишнего</b>Один цвет, чёткий крой, минимум деталей. Всё остальное делает графика.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tg-band">
+  <div class="wrap" data-reveal>
+    <h2>Вопросы по размеру и заказу?</h2>
+    <a class="btn" href="https://t.me/WiwoDeveloper" target="_blank" rel="noopener">Contact us on Telegram</a>
+  </div>
+</section>
+</main>
+
+<div id="app-footer"></div>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

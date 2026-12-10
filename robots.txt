@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /confirmation.html
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог — ADeveloper</title>
+<meta name="description" content="Каталог ADeveloper: худи, футболки, куртки, аксессуары. Фильтры по размеру и цене.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADeveloper">
+<meta property="og:title" content="Каталог — ADeveloper">
+<meta property="og:description" content="Каталог ADeveloper: худи, футболки, куртки, аксессуары. Фильтры по размеру и цене.">
+<meta property="og:image" content="hoodie-front.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='18' font-weight='900' fill='%23fff' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@300;400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body data-page="catalog">
+<div id="app-header"></div>
+
+<main>
+<div class="wrap">
+  <h1 class="page-title"><span class="mask" data-reveal><span>Каталог</span></span></h1>
+  <div class="cats" id="cats" role="group" aria-label="Категории" data-reveal></div>
+  <div class="toolbar" data-reveal>
+    <div class="tool"><span id="sz-l">Размер</span><div class="chips" id="size-chips" role="group" aria-labelledby="sz-l"></div></div>
+    <div class="tool"><span>Цена, ₽</span><div class="range"><input class="field" id="pmin" type="number" min="0" inputmode="numeric" placeholder="от" aria-label="Цена от"><input class="field" id="pmax" type="number" min="0" inputmode="numeric" placeholder="до" aria-label="Цена до"></div></div>
+    <div class="tool grow"><label for="sort">Сортировка</label>
+      <select class="select" id="sort"><option value="new">Сначала новые</option><option value="popular">Сначала популярные</option><option value="asc">Цена: по возрастанию</option><option value="desc">Цена: по убыванию</option></select></div>
+    <button class="reset" id="reset" type="button">Сбросить</button>
+  </div>
+  <div class="result-count"><span id="cat-note" style="margin-right:12px"></span><span id="count"></span></div>
+  <div class="grid" id="grid" aria-live="polite" style="padding-bottom:100px"></div>
+</div>
+</main>
+
+<div id="app-footer"></div>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

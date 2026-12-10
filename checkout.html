@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оформление заказа — ADeveloper</title>
+<meta name="description" content="Оформление заказа в ADeveloper">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADeveloper">
+<meta property="og:title" content="Оформление заказа — ADeveloper">
+<meta property="og:description" content="Оформление заказа в ADeveloper">
+<meta property="og:image" content="hoodie-front.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='18' font-weight='900' fill='%23fff' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@300;400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body data-page="checkout">
+<div id="app-header"></div>
+
+<main><div class="wrap"><h1 class="page-title" style="text-align:left;padding-bottom:30px">Ваш заказ:</h1>
+<div class="co-layout co">
+<form id="co-form" novalidate>
+  <p class="co-empty" id="co-empty" hidden>Корзина пуста. Добавьте в корзину хотя бы один товар<br><a class="btn btn-outline" href="catalog.html">Перейти в каталог</a></p>
+
+  <div class="fg" id="fg-name"><label for="name">Имя</label><input class="inp" id="name" autocomplete="name" required><p class="err">Введите имя</p></div>
+  <div class="fg" id="fg-email"><label for="email">Email</label><input class="inp" id="email" type="email" autocomplete="email" inputmode="email" required><p class="err">Введите корректный email</p></div>
+  <div class="fg" id="fg-phone"><label for="phone">Телефон</label>
+    <div class="phone"><span class="cc"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>+7</span><input class="inp" id="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(000) 000-00-00" required></div>
+    <p class="err">Введите номер полностью</p></div>
+  <div class="fg" id="fg-tg"><label for="tg">Ваш телеграм (для связи)</label><input class="inp" id="tg" placeholder="@username" autocomplete="off" autocapitalize="none" required><p class="err">Укажите Telegram</p></div>
+
+  <h2 class="co-h">Доставка</h2>
+  <div class="fg" id="fg-city"><label for="city">Город</label><div class="with-icon"><input class="inp" id="city" autocomplete="address-level2" required><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div><p class="err">Укажите город</p></div>
+  <div class="fg" id="fg-method"><span class="lbl">Способ доставки</span><div class="radios" id="methods" role="radiogroup" aria-label="Способ доставки"></div><p class="err">Выберите способ доставки</p></div>
+  <div class="fg" id="fg-address"><label for="address" id="addr-label">Адрес доставки</label><input class="inp" id="address" autocomplete="street-address"><p class="err">Укажите адрес или пункт выдачи</p></div>
+  <div class="fg" id="fg-postal" hidden><label for="postal">Почтовый индекс</label><input class="inp" id="postal" inputmode="numeric" maxlength="6" autocomplete="postal-code"><p class="err">Индекс — 6 цифр</p></div>
+  <div class="fg"><label for="comment">Комментарий к доставке <span class="opt">(необязательно)</span></label><textarea class="inp" id="comment" rows="3"></textarea></div>
+
+  <div class="fg"><label for="promo">Промокод <span class="opt">(необязательно)</span></label>
+    <div class="promo-row"><input class="inp" id="promo" autocomplete="off" autocapitalize="characters"><button class="btn btn-outline" id="promo-apply" type="button">Применить</button></div>
+    <p class="promo-msg" id="promo-msg" aria-live="polite"></p></div>
+
+  <div class="chk" id="fg-pd"><input type="checkbox" id="c-pd"><div><label for="c-pd">Я согласен(на) на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</label><p class="err">Необходимо согласие на обработку персональных данных</p></div></div>
+  <div class="chk" id="fg-offer"><input type="checkbox" id="c-offer"><div><label for="c-offer">Я ознакомился(лась) и принимаю <a href="offer.html" target="_blank" rel="noopener">Публичную оферту</a>.</label><p class="err">Необходимо принять условия оферты</p></div></div>
+
+  <div class="banner" id="banner" role="alert" hidden></div>
+  <button class="btn submit" type="submit">Оформить заказ</button>
+  <p class="demo-note">Демо-режим: оплата и отправка заказа продавцу не подключены. Заказ сохраняется только в вашем браузере. Для реального заказа напишите в <a href="https://t.me/WiwoDeveloper" target="_blank" rel="noopener" style="text-decoration:underline">Telegram</a>.</p>
+</form>
+<aside class="summary" id="co-summary" aria-live="polite"></aside>
+</div></div></main>
+
+<div id="app-footer"></div>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
