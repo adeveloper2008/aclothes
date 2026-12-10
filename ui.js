@@ -7,15 +7,13 @@
     search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>',
     heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
     bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
-    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>',
     tg: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'
   };
   window.ICON = ICON;
 
-  const LOGO = '<a class="logo" href="index.html" aria-label="ADeveloper — на главную">' +
-    '<svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><line x1="12" y1="1" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="23"/><line x1="1" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="23" y2="12"/></svg>' +
-    '<span class="logo-word"><b>AD</b>eveloper</span></a>';
+  const logo = (v) => '<a class="logo" href="index.html" aria-label="ADeveloper — на главную"><img src="logo-' + v + '.png" alt="ADeveloper" width="220" height="70"></a>';
 
   const NAV = [
     ['index.html', 'Главная', 'home'],
@@ -28,13 +26,13 @@
   function buildHeader() {
     const el = $('#app-header'); if (!el) return;
     el.outerHTML =
-      '<header class="site-header" id="site-header"><div class="hdr">' + LOGO +
+      '<header class="site-header" id="site-header"><div class="hdr">' +
+      '<div class="hdr-left"><button class="icon-btn" data-open-menu aria-label="Меню" aria-expanded="false">' + ICON.menu + '</button></div>' + logo('dark') +
       '<nav class="hdr-actions" aria-label="Действия">' +
       '<button class="icon-btn" data-open-search aria-label="Поиск">' + ICON.search + '</button>' +
       '<a class="icon-btn hide-sm" href="wishlist.html" aria-label="Избранное">' + ICON.heart + '<span class="badge" data-wish-count hidden>0</span></a>' +
-      '<a class="icon-btn" href="cart.html" aria-label="Корзина">' + ICON.bag + '<span class="badge" data-cart-count hidden>0</span></a>' +
       '<a class="icon-btn hide-sm" href="' + TG + '" target="_blank" rel="noopener" aria-label="Telegram">' + ICON.tg + '</a>' +
-      '<button class="icon-btn" data-open-menu aria-label="Меню" aria-expanded="false">' + ICON.menu + '</button>' +
+      '<a class="icon-btn" href="cart.html" aria-label="Корзина">' + ICON.bag + '<span class="badge" data-cart-count hidden>0</span></a>' +
       '</nav></div></header>' +
 
       // меню
@@ -61,7 +59,7 @@
     const el = $('#app-footer'); if (!el) return;
     el.outerHTML =
       '<footer class="site-footer"><div class="wrap foot-grid">' +
-      '<div class="foot-brand">' + LOGO + '<p>Независимый стритвир-лейбл. Чёрное, тихое, с шумом.</p>' +
+      '<div class="foot-brand">' + logo('light') + '<br>' +
       '<a class="btn btn-ghost-light" href="' + TG + '" target="_blank" rel="noopener">' + ICON.tg + ' Связаться в Telegram</a></div>' +
       '<div><span class="eyebrow">Магазин</span><a href="catalog.html">Каталог</a><a href="wishlist.html">Избранное</a><a href="cart.html">Корзина</a><a href="contact.html">Контакты</a></div>' +
       '<div><span class="eyebrow">Категории</span>' +

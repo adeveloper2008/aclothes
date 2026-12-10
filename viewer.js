@@ -10,35 +10,80 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
-// поле «высоты» из альфа-канала: 0 на краю силуэта, плавно растёт внутрь
-function heightField(img, W = 160) {
-  const H = Math.round(W * img.height / img.width);
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
-  const d = x.getImageData(0, 0, W, H).data;
-  let a = new Float32Array(W * H);
-  for (let i = 0; i < W * H; i++) a[i] = d[i * 4 + 3] > 128 ? 1 : 0;
-  const blur = (src, r) => {
-    const t = new Float32Array(W * H), o = new Float32Array(W * H);
-    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { let s = 0, n = 0; for (let k = -r; k <= r; k++) { const q = xx + k; if (q >= 0 && q < W) { s += src[y * W + q]; n++; } } t[y * W + xx] = s / n; }
-    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { let s = 0, n = 0; for (let k = -r; k <= r; k++) { const q = y + k; if (q >= 0 && q < H) { s += t[q * W + xx]; n++; } } o[y * W + xx] = s / n; }
+// <<shape
+/* Строит «подушку» из силуэта: высота плавно растёт от контура внутрь.
+   Вершины на самом контуре лежат строго в плоскости z=0, а в сетку берутся только
+   квадраты целиком внутри силуэта. Поэтому передняя и задняя части сходятся по общему
+   контуру без щели (раньше между ними было видно просвет — «белая линия»). */
+function buildShape(alpha, W, H, depth) {
+  const N = W * H, INF = 1e9, dist = new Float32Array(N);
+  for (let i = 0; i < N; i++) dist[i] = alpha[i] ? INF : 0;
+  const D = 1.414;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x; let d = dist[i];
+    if (x > 0) d = Math.min(d, dist[i - 1] + 1);
+    if (y > 0) { d = Math.min(d, dist[i - W] + 1);
+      if (x > 0) d = Math.min(d, dist[i - W - 1] + D);
+      if (x < W - 1) d = Math.min(d, dist[i - W + 1] + D); }
+    dist[i] = d;
+  }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+    const i = y * W + x; let d = dist[i];
+    if (x < W - 1) d = Math.min(d, dist[i + 1] + 1);
+    if (y < H - 1) { d = Math.min(d, dist[i + W] + 1);
+      if (x < W - 1) d = Math.min(d, dist[i + W + 1] + D);
+      if (x > 0) d = Math.min(d, dist[i + W - 1] + D); }
+    dist[i] = d;
+  }
+  const R = W * 0.075;
+  let z = new Float32Array(N);
+  for (let i = 0; i < N; i++) { const t = Math.min(1, Math.max(0, (dist[i] - 1) / R)); z[i] = t * (2 - t); }
+  const blur = src => { // лёгкое сглаживание, чтобы не было ступенек
+    const o = new Float32Array(N);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let s = 0, n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; s += src[yy * W + xx]; n++; }
+      o[y * W + x] = s / n;
+    }
     return o;
   };
-  let f = blur(blur(blur(a, 6), 6), 6);
-  for (let i = 0; i < f.length; i++) { const v = Math.max(0, (f[i] - 0.5) * 2) * a[i]; f[i] = Math.pow(Math.min(1, v * 1.6), 0.6); }
-  return { f, W, H };
+  z = blur(blur(z));
+  for (let i = 0; i < N; i++) z[i] = z[i] * Math.min(1, Math.max(0, (dist[i] - 1.5) * 2)) * depth; // контур — строго 0
+  const idx = [];
+  for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) {
+    const a0 = y * W + x, b0 = a0 + 1, c0 = a0 + W, d0 = c0 + 1;
+    if (dist[a0] >= 1 && dist[b0] >= 1 && dist[c0] >= 1 && dist[d0] >= 1) idx.push(a0, c0, b0, b0, c0, d0);
+  }
+  return { z, dist, idx };
+}
+// shape>>
+
+// альфа-маска изображения в общей сетке (изображение по центру кадра шириной Wd)
+function sampleAlpha(img, wk, Wd, W, H) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const cx = c.getContext('2d');
+  cx.drawImage(img, (Wd - wk) / Wd * W / 2, 0, wk / Wd * W, H);
+  const px = cx.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) a[i] = px[i * 4 + 3] > 128 ? 1 : 0;
+  return a;
 }
 
-function panel(img, height, depth, flip) {
-  const aspect = img.width / img.height;
-  const w = height * aspect;
-  const { f, W, H } = heightField(img);
-  const g = new THREE.PlaneGeometry(w, height, W - 1, H - 1);
-  const pos = g.attributes.position;
-  for (let i = 0; i < pos.count; i++) pos.setZ(i, f[i] * depth);
+function panel(img, wk, Wd, height, W, H, shape, flip) {
+  const { z, idx } = shape;
+  const pos = new Float32Array(W * H * 3), uv = new Float32Array(W * H * 2);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, X = (x / (W - 1) - 0.5) * Wd;
+    pos[i * 3] = X; pos[i * 3 + 1] = (0.5 - y / (H - 1)) * height; pos[i * 3 + 2] = z[i];
+    uv[i * 2] = Math.min(1, Math.max(0, X / wk + 0.5)); uv[i * 2 + 1] = 1 - y / (H - 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(idx);
   g.computeVertexNormals();
   const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.needsUpdate = true;
-  const m = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 0.92, metalness: 0, side: THREE.FrontSide });
+  const m = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.2, roughness: 0.92, metalness: 0, side: THREE.FrontSide });
   const mesh = new THREE.Mesh(g, m);
   if (flip) mesh.rotation.y = Math.PI;
   return mesh;
@@ -75,8 +120,15 @@ export async function mountViewer(el, product) {
   } else {
     const [fi, bi] = await Promise.all([loadImg(product.images.front), loadImg(product.images.back)]);
     const Hh = 3.2, depth = product.cat === 'accessories' ? 0.55 : 0.42;
-    const front = panel(fi, Hh, depth, false);
-    const backP = panel(bi, Hh, depth, true);
+    // общая маска (пересечение силуэтов): у передней и задней части один и тот же контур,
+    // поэтому между ними нет щели
+    const wF = Hh * fi.width / fi.height, wB = Hh * bi.width / bi.height, Wd = Math.max(wF, wB);
+    const W = 200, H = Math.round(W * Hh / Wd);
+    const aF = sampleAlpha(fi, wF, Wd, W, H), aB = sampleAlpha(bi, wB, Wd, W, H);
+    const both = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) both[i] = aF[i] & aB[i];
+    const shape = buildShape(both, W, H, depth);
+    const front = panel(fi, wF, Wd, Hh, W, H, shape, false);
+    const backP = panel(bi, wB, Wd, Hh, W, H, shape, true);
     group.add(front, backP);
     honest = 'Предпросмотр: объём построен из фото макета (не 3D-скан). Для точной модели нужен файл GLB.';
   }

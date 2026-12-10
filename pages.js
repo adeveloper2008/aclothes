@@ -8,6 +8,10 @@
   /* ---------------- ГЛАВНАЯ ---------------- */
   function home() {
     const g = $('#home-grid'); if (!g) return;
+    const d = new Date(), pad = n => String(n).padStart(2, '0');
+    const dt = $('#shop-date'), sh = $('#shop-ship');
+    if (dt) dt.textContent = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' – Москва';
+    if (sh) sh.textContent = 'Бесплатная доставка от ' + money(ADEV.freeShippingFrom);
     let cat = 'all';
     const draw = () => {
       const list = filterByCat(PRODUCTS, cat);
@@ -104,9 +108,7 @@
 
     const slides = [
       { key: 'front', label: 'Спереди', src: p.images.front },
-      { key: 'back', label: 'Сзади', src: p.images.back },
-      { key: 'detail', label: 'Детали принта', src: p.images.front, zoom: true },
-      { key: 'detail2', label: 'Детали, спина', src: p.images.back, zoom: true, oy: 38 }
+      { key: 'back', label: 'Сзади', src: p.images.back }
     ];
     let cur = 0, size = null, mode = 'photo', viewerLoaded = false;
 
@@ -121,8 +123,8 @@
       '<button class="gal-arrow next" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><polyline points="9 5 16 12 9 19"/></svg></button>' +
       '<div class="viewer" id="viewer"></div></div>' +
       '<div class="dots" id="dots">' + slides.map((s, i) => '<button data-i="' + i + '" aria-label="' + s.label + '"' + (i === 0 ? ' aria-current="true"' : '') + '></button>').join('') + '</div>' +
-      '<div class="thumbs" id="thumbs">' + slides.slice(0, 4).map((s, i) => '<button data-i="' + i + '" aria-label="' + s.label + '"' + (s.zoom ? ' class="zthumb" style="--ox:' + p.focus.x + '%;--oy:' + (s.oy || p.focus.y) + '%"' : '') + (i === 0 ? ' aria-current="true"' : '') + '><img src="' + s.src + '" alt=""></button>').join('') + '</div>' +
-      '<p class="viewer-note">Доступны виды: спереди, сзади и крупные планы принта. Вид сбоку не снимался.</p></div>' +
+      '<div class="thumbs" id="thumbs">' + slides.map((s, i) => '<button data-i="' + i + '" aria-label="' + s.label + '"' + (s.zoom ? ' class="zthumb" style="--ox:' + p.focus.x + '%;--oy:' + (s.oy || p.focus.y) + '%"' : '') + (i === 0 ? ' aria-current="true"' : '') + '><img src="' + s.src + '" alt=""></button>').join('') + '</div>' +
+      '</div>' +
 
       '<div class="pdp-info"><div class="crumbs"><a href="catalog.html">Каталог</a> / <a href="catalog.html?cat=' + p.cat + '">' + catLabel(p.cat) + '</a></div>' +
       '<h1 style="margin-top:18px">' + esc(p.name) + '</h1><div class="pdp-price">' + money(p.price) + '</div>' +
